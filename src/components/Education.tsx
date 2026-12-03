@@ -1,25 +1,24 @@
-import { Fragment } from 'react';
 import { education, certifications } from '../data/experience';
 import { Section, Row, Divider } from './Section';
 
 export default function Education() {
   return (
     <Section id="education" title="Education and certifications">
-      {education.map((item, i) => (
-        <Fragment key={item.school}>
-          {i > 0 && <Divider />}
-          <Row aside={<p className="font-medium text-ink">{item.when}</p>}>
-            <div className="animate-on-scroll">
-              <h3 className="font-display text-2xl sm:text-3xl tracking-tight">
-                {item.school}
-              </h3>
-              <p className="mt-1 text-[15px] text-muted">
-                {item.program}, {item.where}
-              </p>
-            </div>
-          </Row>
-        </Fragment>
-      ))}
+      <Row aside={<p className="font-medium text-ink">Education</p>}>
+        {education.map((item, i) => (
+          <div
+            key={item.school}
+            className={`animate-on-scroll ${i > 0 ? 'mt-6 pt-6 border-t border-rule' : ''}`}
+          >
+            <h3 className="font-display text-2xl sm:text-3xl tracking-tight">
+              {item.school}
+            </h3>
+            <p className="mt-1 text-[15px] text-muted">
+              {item.program}, {item.where}
+            </p>
+          </div>
+        ))}
+      </Row>
 
       <Divider />
 

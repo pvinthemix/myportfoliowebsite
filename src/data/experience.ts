@@ -469,13 +469,11 @@ export const education = [
     school: 'Turing School of Software & Design',
     program: 'Software Engineering in Front End Technologies',
     where: 'Denver, CO',
-    when: 'Aug 2018',
   },
   {
     school: 'University of Central Florida',
     program: "Bachelor's in Economics",
     where: 'Orlando, FL',
-    when: 'Jun 2011',
   },
 ];
 
