@@ -12,6 +12,7 @@ export interface CaseStudy {
   title: string;
   displayTitle?: string;
   company: string;
+  status?: string;
   dates?: string;
   description: string;
   impact?: string;
@@ -108,7 +109,7 @@ const studies: CaseStudy[] = [
     title: 'Landing Pages',
     company: 'SaaS Fintech Platform',
     description:
-      'Led development of customized investor portals, transforming fundraising and reporting workflows with enhanced engagement features.',
+      'Led development of customized investor portals for investor relations teams, transforming fundraising and reporting workflows with enhanced engagement features.',
     impact: '25% increase in investor engagement',
     image: '/images/landingpage-ss.png',
     detail: {
@@ -307,20 +308,30 @@ export const jobs: Job[] = [
       {
         title: 'Product Manager',
         bullets: [
-          "Leading product strategy and development of uAttend's AI workflows, defining requirements for automated missed punch resolution, timecard review, and payroll readiness.",
+          "Leading development of uAttend's AI offering: AI agents that resolve missed punches over text and flag timecard errors before payroll export, saving businesses hours of manual timecard cleanup every pay period.",
           'Launched the QuickBooks payroll integration, defining API requirements, authentication, data mapping, and sync workflows, reducing customer churn to QuickBooks by 40%.',
           'Defined API requirements for mobile age verification across Android and iOS, delivering compliant implementations across six products.',
         ],
       },
     ],
     caseStudies: [
+      {
+        title: 'uAttend AI Agents',
+        company: 'AI Workforce Automation',
+        status: 'currently in development',
+        description:
+          'AI agents that resolve missed punches over text and flag timecard errors before payroll export.',
+        impact: 'Built to save businesses hours of manual timecard cleanup every pay period',
+        image: '/images/uattend-ai-agents.svg',
+        alt: 'A text conversation fixing a missed punch on a timecard',
+      },
       study('Mobile Age Verification Compliance'),
       study('RE2000 Hardware Platform Launch'),
     ],
   },
   {
     slug: 'altvia',
-    domains: ['Private markets'],
+    domains: ['Private markets', 'Investor relations'],
     company: 'Altvia',
     short: 'Altvia',
     start: '2021-03',
@@ -331,7 +342,7 @@ export const jobs: Job[] = [
       {
         title: 'Product Manager',
         bullets: [
-          "Defined product strategy for ShareSecure, Altvia's enterprise VDR, delivering workspace architecture, permissions, and secure document workflows for the company's largest enterprise customer.",
+          "Defined product strategy for ShareSecure, Altvia's enterprise VDR for investor relations teams, delivering workspace architecture, permissions, and secure document workflows for the company's largest enterprise customer.",
           'Drove a full stack replatform that reduced technical debt, improved developer velocity, and shortened release cycles by 67%.',
           'Architected an AI powered document intelligence workflow using OCR to automate investor document discovery and distribution.',
         ],
