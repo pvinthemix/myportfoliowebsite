@@ -307,13 +307,22 @@ export const jobs: Job[] = [
       {
         title: 'Product Manager',
         bullets: [
-          "Leading product strategy and development of uAttend's AI workflows, defining requirements for automated missed punch resolution, timecard review, and payroll readiness.",
+          "Leading development of uAttend's AI offering: AI agents that resolve missed punches over text and flag timecard errors before payroll export, saving businesses hours of manual timecard cleanup every pay period.",
           'Launched the QuickBooks payroll integration, defining API requirements, authentication, data mapping, and sync workflows, reducing customer churn to QuickBooks by 40%.',
           'Defined API requirements for mobile age verification across Android and iOS, delivering compliant implementations across six products.',
         ],
       },
     ],
     caseStudies: [
+      {
+        title: 'uAttend AI Agents',
+        company: 'AI Workforce Automation',
+        description:
+          'AI agents that resolve missed punches over text and flag timecard errors before payroll export.',
+        impact: 'Saves businesses hours of manual timecard cleanup every pay period',
+        image: '/images/uattend-ai-agents.svg',
+        alt: 'A text conversation fixing a missed punch on a timecard',
+      },
       study('Mobile Age Verification Compliance'),
       study('RE2000 Hardware Platform Launch'),
     ],
