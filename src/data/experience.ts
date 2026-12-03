@@ -331,7 +331,7 @@ export const jobs: Job[] = [
   },
   {
     slug: 'altvia',
-    domains: ['Private markets'],
+    domains: ['Private markets', 'Investor relations'],
     company: 'Altvia',
     short: 'Altvia',
     start: '2021-03',
@@ -342,7 +342,7 @@ export const jobs: Job[] = [
       {
         title: 'Product Manager',
         bullets: [
-          "Defined product strategy for ShareSecure, Altvia's enterprise VDR, delivering workspace architecture, permissions, and secure document workflows for the company's largest enterprise customer.",
+          "Defined product strategy for ShareSecure, Altvia's enterprise VDR for investor relations teams, delivering workspace architecture, permissions, and secure document workflows for the company's largest enterprise customer.",
           'Drove a full stack replatform that reduced technical debt, improved developer velocity, and shortened release cycles by 67%.',
           'Architected an AI powered document intelligence workflow using OCR to automate investor document discovery and distribution.',
         ],
