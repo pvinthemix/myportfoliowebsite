@@ -1,7 +1,4 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
-
-interface CaseStudyDetail {
+export interface CaseStudyDetail {
   context: string;
   role: string[];
   agenticArchitecture?: string[];
@@ -11,18 +8,37 @@ interface CaseStudyDetail {
   linkText: string;
 }
 
-interface CaseStudy {
+export interface CaseStudy {
   title: string;
   displayTitle?: string;
   company: string;
+  dates?: string;
   description: string;
-  impact: string;
-  image: string;
+  impact?: string;
+  image?: string;
   alt?: string;
-  detail: CaseStudyDetail;
+  detail?: CaseStudyDetail;
 }
 
-const caseStudies: CaseStudy[] = [
+export interface Role {
+  title: string;
+  bullets: string[];
+}
+
+export interface Job {
+  slug: string;
+  company: string;
+  short: string;
+  domains: string[];
+  start: string; // YYYY-MM
+  end?: string; // YYYY-MM, leave off for the current job
+  dates: string;
+  location: string;
+  roles: Role[];
+  caseStudies: CaseStudy[];
+}
+
+const studies: CaseStudy[] = [
   {
     title: 'ShelfTalk',
     displayTitle: 'ShelfTalk \u2014 AI Book-to-Podcast Platform',
@@ -271,162 +287,193 @@ const caseStudies: CaseStudy[] = [
   },
 ];
 
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-1.5">
-      {items.map((item, i) => (
-        <li key={i} className="text-sm text-gray-600 flex items-start gap-2.5">
-          <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-1.5 flex-shrink-0" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
+function study(title: string, extra: Partial<CaseStudy> = {}): CaseStudy {
+  const found = studies.find((s) => s.title === title);
+  if (!found) throw new Error(`Unknown case study: ${title}`);
+  return { ...found, ...extra };
 }
 
-function CaseStudySection({
-  study,
-  index,
-}: {
-  study: CaseStudy;
-  index: number;
-}) {
-  const [expanded, setExpanded] = useState(index === 0);
-  const isEven = index % 2 === 0;
-  const d = study.detail;
+// Work history, newest first. Mirrors the resume.
+export const jobs: Job[] = [
+  {
+    slug: 'workwell',
+    domains: ['Workforce management', 'Payroll'],
+    company: 'Workwell Technologies',
+    short: 'Workwell',
+    start: '2025-09',
+    dates: 'Sep 2025 to present',
+    location: 'San Anselmo, CA (remote)',
+    roles: [
+      {
+        title: 'Product Manager',
+        bullets: [
+          "Leading product strategy and development of uAttend's AI workflows, defining requirements for automated missed punch resolution, timecard review, and payroll readiness.",
+          'Launched the QuickBooks payroll integration, defining API requirements, authentication, data mapping, and sync workflows, reducing customer churn to QuickBooks by 40%.',
+          'Defined API requirements for mobile age verification across Android and iOS, delivering compliant implementations across six products.',
+        ],
+      },
+    ],
+    caseStudies: [
+      study('Mobile Age Verification Compliance'),
+      study('RE2000 Hardware Platform Launch'),
+    ],
+  },
+  {
+    slug: 'altvia',
+    domains: ['Private markets'],
+    company: 'Altvia',
+    short: 'Altvia',
+    start: '2021-03',
+    end: '2025-05',
+    dates: 'Mar 2021 to May 2025',
+    location: 'Denver, CO',
+    roles: [
+      {
+        title: 'Product Manager',
+        bullets: [
+          "Defined product strategy for ShareSecure, Altvia's enterprise VDR, delivering workspace architecture, permissions, and secure document workflows for the company's largest enterprise customer.",
+          'Drove a full stack replatform that reduced technical debt, improved developer velocity, and shortened release cycles by 67%.',
+          'Architected an AI powered document intelligence workflow using OCR to automate investor document discovery and distribution.',
+        ],
+      },
+    ],
+    caseStudies: [
+      study('ShareSecure Replatform'),
+      study('Landing Pages'),
+      study('Workspaces'),
+      study('AI Powered Investor Relations Operations'),
+    ],
+  },
+  {
+    slug: 'allogy',
+    domains: ['Enterprise learning', 'Healthcare'],
+    company: 'Allogy',
+    short: 'Allogy',
+    start: '2019-03',
+    end: '2021-03',
+    dates: 'Mar 2019 to Mar 2021',
+    location: 'Denver, CO (remote)',
+    roles: [
+      {
+        title: 'Product Owner',
+        bullets: [
+          'Led the product development lifecycle for Capillary LMS and the Deployed Medicine app, partnering with the Defense Health Agency (part of the Department of Defense) as our largest customer.',
+          'Partnered with major healthcare systems, including Jackson Memorial and New York Presbyterian, to gather mobile app feedback and identify platform improvements.',
+        ],
+      },
+      {
+        title: 'Software Engineer',
+        bullets: [
+          'Engineered the Deployed Medicine iOS app serving 100,000+ users, fixing accessibility bugs and shipping new features.',
+        ],
+      },
+    ],
+    caseStudies: [study('Online Courses')],
+  },
+  {
+    slug: 'shyp',
+    domains: ['Logistics'],
+    company: 'Shyp',
+    short: 'Shyp',
+    start: '2014-12',
+    end: '2018-04',
+    dates: 'Dec 2014 to Apr 2018',
+    location: 'San Francisco, CA and Miami, FL',
+    roles: [
+      {
+        title: 'General Manager',
+        bullets: [
+          "Launched a Shopify integrated B2B inventory platform that supported the company's enterprise logistics strategy.",
+          'Owned P&L and scaled logistics operations, leading a B2B product launch that helped secure a $50M Series B.',
+        ],
+      },
+      {
+        title: 'Field Operations Manager',
+        bullets: [
+          'Ran the go to market rollout of an on site shipping kiosk at eBay headquarters, coordinating operations and driving customer adoption.',
+        ],
+      },
+    ],
+    caseStudies: [study('B2C to B2B Pivot & 3PL Solution')],
+  },
+];
 
-  return (
-    <div className={`animate-on-scroll delay-${(index % 3) + 1}`}>
-      {/* Main row: image + summary */}
-      <div
-        className={`flex flex-col ${
-          isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
-        } gap-6 lg:gap-10 items-center`}
-      >
-        {/* Image */}
-        <div className="w-full lg:w-2/5 flex-shrink-0">
-          <div className="aspect-video rounded-2xl overflow-hidden bg-gray-100">
-            <img
-              src={study.image}
-              alt={study.alt ?? study.title}
-              loading="lazy"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-        </div>
+// Personal projects, newest first.
+export const projects: CaseStudy[] = [
+  {
+    title: 'PlacementScout.ai',
+    displayTitle: 'PlacementScout.ai — AI Location Intelligence Platform',
+    company: 'AI Product Development',
+    dates: 'May 2026 to present',
+    description:
+      'Built and monetized an AI powered SaaS platform that uses public data and AI driven scoring to recommend high potential business locations.',
+  },
+  study('ShelfTalk', { dates: 'Mar 2026 to present' }),
+];
 
-        {/* Summary content */}
-        <div className="w-full lg:w-3/5">
-          <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase mb-2">
-            {study.company}
-          </p>
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
-            {study.displayTitle ?? study.title}
-          </h3>
-          <p className="text-gray-500 leading-relaxed text-sm mb-3">
-            {study.description}
-          </p>
-          <p className="text-sm font-semibold text-gray-900 mb-4">
-            {study.impact}
-          </p>
+export const stats = [
+  { value: 12, suffix: '', label: 'years in tech, from operations to engineering to product' },
+  { value: 200, suffix: '%+', label: 'ARR growth I helped drive at Altvia' },
+  { value: 67, suffix: '%', label: 'shorter release cycles after the ShareSecure replatform' },
+  { value: 40, suffix: '%', label: 'less customer churn to QuickBooks at Workwell' },
+  { value: 100, suffix: 'k+', label: 'users on the Deployed Medicine iOS app' },
+];
 
-          <div className="flex flex-wrap items-center gap-3">
-            {d.link && (
-              <a
-                href={d.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-blue-600 border border-blue-200 rounded-full hover:bg-blue-50 transition-colors"
-              >
-                {d.linkText}
-                <ArrowUpRight size={14} />
-              </a>
-            )}
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
-            >
-              {expanded ? 'Show less' : 'See full breakdown'}
-              <ChevronDown
-                size={16}
-                className={`transition-transform duration-300 ${
-                  expanded ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      </div>
+export const skills = [
+  {
+    name: 'Product',
+    items: [
+      'Product Strategy', 'Product Discovery', 'Product Roadmapping', 'Platform Strategy',
+      'Feature Prioritization', 'Technical Requirements', 'User Research',
+      'Data Driven Decision Making', 'Go to Market Strategy', 'Release Management',
+      'Cross Functional Leadership', 'Agile/Scrum',
+    ],
+  },
+  {
+    name: 'AI',
+    items: [
+      'AI Product Strategy', 'AI Agent Workflows', 'AI Assisted Development', 'LLMs',
+      'Model Context Protocol (MCP)', 'Prompt Engineering', 'Retrieval Augmented Generation (RAG)',
+    ],
+  },
+  {
+    name: 'Technical',
+    items: [
+      'API Architecture', 'REST APIs', 'JavaScript', 'React', 'Front End Engineering',
+      'Mobile Development', 'SQL', 'AWS', 'S3', 'Cloud Infrastructure', 'Salesforce', 'Wireframing',
+    ],
+  },
+  {
+    name: 'Tools',
+    items: [
+      'Claude', 'Claude Code', 'ChatGPT', 'Codex', 'Gemini', 'Copilot', 'Bolt.new', 'Rovo',
+      'Jira', 'Confluence', 'Aha', 'Asana', 'ClickUp', 'Figma', 'Supabase', 'Databricks',
+      'Datadog', 'AWS QuickSight', 'Looker', 'Google Analytics', 'UserPilot', 'Zendesk', 'VS Code',
+    ],
+  },
+];
 
-      {/* Expandable detail panel */}
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out ${
-          expanded ? 'max-h-[2000px] opacity-100 mt-6' : 'max-h-0 opacity-0 mt-0'
-        }`}
-      >
-        <div className="bg-gray-50 rounded-2xl p-6 sm:p-8 border border-gray-100">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">
-                Context & Challenge
-              </h4>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                {d.context}
-              </p>
-            </div>
-            <div>
-              <h4 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">
-                Product Leadership & Strategy
-              </h4>
-              <BulletList items={d.role} />
-            </div>
-            {d.agenticArchitecture && (
-              <div>
-                <h4 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">
-                  Agentic Architecture
-                </h4>
-                <BulletList items={d.agenticArchitecture} />
-              </div>
-            )}
-            {d.howBuilt && (
-              <div>
-                <h4 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">
-                  How It Was Built
-                </h4>
-                <BulletList items={d.howBuilt} />
-              </div>
-            )}
-            <div className={d.agenticArchitecture ? 'md:col-span-2' : ''}>
-              <h4 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">
-                Impact & Results
-              </h4>
-              <BulletList items={d.outcomes} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+export const education = [
+  {
+    school: 'Turing School of Software & Design',
+    program: 'Software Engineering in Front End Technologies',
+    where: 'Denver, CO',
+    when: 'Aug 2018',
+  },
+  {
+    school: 'University of Central Florida',
+    program: "Bachelor's in Economics",
+    where: 'Orlando, FL',
+    when: 'Jun 2011',
+  },
+];
 
-export default function CaseStudies() {
-  return (
-    <section id="case-studies" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 animate-on-scroll">
-          <p className="text-sm font-medium tracking-widest text-blue-600 uppercase mb-2">
-            Portfolio
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
-            Product Case Studies
-          </h2>
-        </div>
-        <div className="space-y-14">
-          {caseStudies.map((study, index) => (
-            <CaseStudySection key={study.title} study={study} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+export const certifications = [
+  { name: 'Google AI Essentials', issuer: 'Google' },
+  { name: 'AI for Product Managers', issuer: 'Pendo.io' },
+  { name: 'Product Management Cert, Level I: Strategic Planning', issuer: 'Pragmatic Institute' },
+  { name: 'Product Management Cert, Level II: Product Launch', issuer: 'Pragmatic Institute' },
+  { name: 'Agile Planning for Software Products', issuer: 'Coursera, University of Alberta' },
+  { name: 'Reviews and Metrics of Software Improvements', issuer: 'Coursera, University of Alberta' },
+  { name: 'Certified Scrum Product Owner (CSPO)', issuer: 'Scrum Alliance' },
+];

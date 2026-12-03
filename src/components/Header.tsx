@@ -1,81 +1,88 @@
-import React from 'react';
-import { Mail, Linkedin, ArrowDown } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { jobs } from '../data/experience';
+
+const year = (ym: string) => ym.slice(0, 4);
+
+// "Workforce management and payroll"
+const asPhrase = (domains: string[]) =>
+  domains.map((d, i) => (i === 0 ? d : d.toLowerCase())).join(' and ');
 
 export default function Header() {
   return (
-    <header className="relative min-h-[85vh] flex items-center px-4 sm:px-6 lg:px-8 pt-16 overflow-hidden bg-[#0a0a1a]">
-      {/* Animated mesh gradient */}
-      <div className="absolute inset-0 z-0">
-        <div className="mesh-gradient" />
-      </div>
+    <header className="pt-32 sm:pt-44 pb-14 sm:pb-20">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <h1 className="font-display text-[clamp(3.25rem,11vw,7.5rem)] leading-[1.02] tracking-tight">
+          <span className="mask">
+            <span className="block animate-rise">Paul</span>
+          </span>{' '}
+          <span className="mask">
+            <span className="block animate-rise" style={{ animationDelay: '0.12s' }}>
+              Vangelakos
+            </span>
+          </span>
+        </h1>
 
-      {/* Subtle grid overlay */}
-      <div
-        className="absolute inset-0 z-[1] opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
+        <p
+          className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted animate-fade-in"
+          style={{ animationDelay: '0.5s' }}
+        >
+          Product manager with a software engineering background. I build B2B
+          SaaS, API integrations, and AI products, working close to engineering
+          and close to customers.
+        </p>
 
-      {/* Radial vignette */}
-      <div className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(10,10,26,0.4)_100%)]" />
+        <div
+          className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-medium animate-fade-in"
+          style={{ animationDelay: '0.65s' }}
+        >
+          <a href="mailto:paulvangelakos@gmail.com" className="link-draw">
+            paulvangelakos@gmail.com
+          </a>
+          <a
+            href="https://linkedin.com/in/paulvangelakos"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-draw inline-flex items-center gap-1"
+          >
+            LinkedIn
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
-        <div className="max-w-3xl">
+        <div className="mt-16 sm:mt-24">
           <p
-            className="text-sm font-medium tracking-widest uppercase mb-3 animate-fade-in-down bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent"
-            style={{ animationDelay: '0.1s', animationFillMode: 'both' }}
+            className="text-sm text-muted mb-4 animate-fade-in"
+            style={{ animationDelay: '0.75s' }}
           >
-            Product Manager & Software Engineer
+            Domains I've worked in
           </p>
-          <h1
-            className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-4 tracking-tight leading-[1.1] animate-blur-in"
-            style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
+          <nav
+            aria-label="Domains"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8"
           >
-            Paul Vangelakos
-          </h1>
-          <p
-            className="text-lg sm:text-xl text-gray-400 leading-relaxed mb-8 max-w-2xl animate-fade-in-up"
-            style={{ animationDelay: '0.4s', animationFillMode: 'both' }}
-          >
-            Building scalable SaaS products at the intersection of AI, workflow
-            automation, and fintech. Turning complex problems into elegant,
-            user-centric solutions.
-          </p>
-          <div
-            className="flex flex-wrap items-center gap-3 animate-fade-in-up"
-            style={{ animationDelay: '0.55s', animationFillMode: 'both' }}
-          >
-            <a
-              href="mailto:paulvangelakos@gmail.com"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 text-sm font-medium rounded-full hover:bg-gray-100 hover:scale-105 active:scale-95 transition-all duration-200"
-            >
-              <Mail size={18} />
-              Get in Touch
-            </a>
-            <a
-              href="https://linkedin.com/in/paulvangelakos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/20 bg-white/5 backdrop-blur-sm text-white text-sm font-medium rounded-full hover:bg-white/10 hover:border-white/30 hover:scale-105 active:scale-95 transition-all duration-200"
-            >
-              <Linkedin size={18} />
-              LinkedIn
-            </a>
-          </div>
+            {jobs.map((job, i) => (
+              <a key={job.slug} href={`#${job.slug}`} className="group block">
+                <span
+                  className="block h-px bg-ink origin-left animate-grow"
+                  style={{ animationDelay: `${0.8 + i * 0.12}s` }}
+                />
+                <span
+                  className="block animate-fade-in"
+                  style={{ animationDelay: `${1 + i * 0.12}s` }}
+                >
+                  <span className="block mt-3 font-display italic text-2xl leading-snug text-rust">
+                    {asPhrase(job.domains)}
+                  </span>
+                  <span className="block mt-2 text-sm text-muted group-hover:text-ink transition-colors">
+                    {job.short}, {year(job.start)} to{' '}
+                    {job.end ? year(job.end) : 'present'}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <a
-        href="#impact"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 hover:text-white/70 transition-colors animate-bounce"
-        aria-label="Scroll to content"
-      >
-        <ArrowDown size={20} />
-      </a>
     </header>
   );
 }
