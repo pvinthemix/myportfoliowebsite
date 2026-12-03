@@ -109,7 +109,7 @@ const studies: CaseStudy[] = [
     title: 'Landing Pages',
     company: 'SaaS Fintech Platform',
     description:
-      'Led development of customized investor portals, transforming fundraising and reporting workflows with enhanced engagement features.',
+      'Led development of customized investor portals for investor relations teams, transforming fundraising and reporting workflows with enhanced engagement features.',
     impact: '25% increase in investor engagement',
     image: '/images/landingpage-ss.png',
     detail: {
