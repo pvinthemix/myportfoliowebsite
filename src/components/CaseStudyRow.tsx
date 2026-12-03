@@ -43,7 +43,12 @@ export default function CaseStudyRow({
         )}
 
         <div className="min-w-0">
-          <p className="text-sm text-muted">{study.company}</p>
+          <p className="text-sm text-muted">
+            {study.company}
+            {study.status && (
+              <span className="font-medium text-rust">, {study.status}</span>
+            )}
+          </p>
           <Heading
             className={`font-display tracking-tight leading-snug mt-0.5 ${
               heading === 'h3' ? 'text-3xl' : 'text-2xl'

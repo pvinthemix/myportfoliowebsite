@@ -12,6 +12,7 @@ export interface CaseStudy {
   title: string;
   displayTitle?: string;
   company: string;
+  status?: string;
   dates?: string;
   description: string;
   impact?: string;
@@ -317,9 +318,10 @@ export const jobs: Job[] = [
       {
         title: 'uAttend AI Agents',
         company: 'AI Workforce Automation',
+        status: 'currently in development',
         description:
           'AI agents that resolve missed punches over text and flag timecard errors before payroll export.',
-        impact: 'Saves businesses hours of manual timecard cleanup every pay period',
+        impact: 'Built to save businesses hours of manual timecard cleanup every pay period',
         image: '/images/uattend-ai-agents.svg',
         alt: 'A text conversation fixing a missed punch on a timecard',
       },
