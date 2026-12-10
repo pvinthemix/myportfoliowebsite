@@ -309,7 +309,7 @@ export const jobs: Job[] = [
         title: 'Product Manager',
         bullets: [
           "Leading development of uAttend's AI offering: AI agents that resolve missed punches over text and flag timecard errors before payroll export, saving businesses hours of manual timecard cleanup every pay period.",
-          'Launched the QuickBooks payroll integration, defining API requirements, authentication, data mapping, and sync workflows, reducing customer churn to QuickBooks by 40%.',
+          'Drove the product definition for a QuickBooks payroll integration, identifying churn to QuickBooks as a key retention risk and translating it into API, auth, data mapping, and sync requirements.',
           'Defined API requirements for mobile age verification across Android and iOS, delivering compliant implementations across six products.',
         ],
       },
@@ -426,7 +426,6 @@ export const stats = [
   { value: 12, suffix: '', label: 'years in tech, from operations to engineering to product' },
   { value: 200, suffix: '%+', label: 'ARR growth I helped drive at Altvia' },
   { value: 67, suffix: '%', label: 'shorter release cycles after the ShareSecure replatform' },
-  { value: 40, suffix: '%', label: 'less customer churn to QuickBooks at Workwell' },
   { value: 100, suffix: 'k+', label: 'users on the Deployed Medicine iOS app' },
 ];
 
